@@ -12,14 +12,27 @@
 // Output: 3 -> 1 -> 2 -> 10 -> 5 -> 5 -> 8
 // ```
 
-import { LinkedList } from "./10_LinkedList";
+import { LinkedList } from './10_LinkedList';
 
 export type Node<T> = {
-  value: T;
-  next?: Node<T>;
+	value: T;
+	next?: Node<T>;
 };
 
 export default function partition<T>(
-  head: Node<T> | undefined,
-  x: T,
-): Node<T> | undefined {}
+	head: Node<T> | undefined,
+	x: T,
+): Node<T> | undefined {
+	const belowX = new LinkedList<T>();
+	// Above or equal
+	const aboveX = new LinkedList<T>();
+
+	const list = new LinkedList(head);
+
+	list.visit((node) => {
+		if (node.value < x) belowX.push(node.value);
+		else aboveX.push(node.value);
+	});
+
+	return belowX.merge(aboveX).head;
+}

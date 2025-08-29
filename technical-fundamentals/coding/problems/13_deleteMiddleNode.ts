@@ -10,14 +10,23 @@
 // Result: nothing is returned, but the new linked list looks like a->b->d->e->f Hints: #72
 // ```
 
-import { LinkedList } from "./10_LinkedList";
+import { LinkedList } from './10_LinkedList';
 
 export type Node<T> = {
-  value: T;
-  next?: Node<T>;
+	value: T;
+	next?: Node<T>;
 };
 
 export default function deleteMiddleNode<T>(
-  head: Node<T>,
-  position: number,
-): Node<T> | undefined {}
+	head: Node<T>,
+	position: number,
+): Node<T> | undefined {
+	const linkedList = new LinkedList(head);
+
+	const length = linkedList.length();
+
+	if (position === 0 || position >= length - 1) return linkedList.head;
+
+	const newList = linkedList.filter((_, index) => index !== position);
+	return newList.head;
+}

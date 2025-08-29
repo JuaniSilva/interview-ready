@@ -9,14 +9,38 @@
 // Output: 2 -> 1 -> 9. That is, 912.
 // ```
 
-import { LinkedList } from "./10_LinkedList";
+import { LinkedList } from './10_LinkedList';
 
 export type Node<T> = {
-  value: T;
-  next?: Node<T>;
+	value: T;
+	next?: Node<T>;
 };
 
 export default function sumLists(
-  list1: Node<number> | undefined,
-  list2: Node<number> | undefined,
-): Node<number> | undefined {}
+	list1: Node<number> | undefined,
+	list2: Node<number> | undefined,
+): Node<number> | undefined {
+	const linked1 = new LinkedList(list1);
+	const linked2 = new LinkedList(list2);
+	const sumList = new LinkedList<number>();
+
+	let number1 = '';
+	let number2 = '';
+
+	linked1.visit((node) => {
+		number1 = node.value + number1;
+	});
+
+	linked2.visit((node) => {
+		number2 = node.value + number2;
+	});
+	const newNumber = Number(number1) + Number(number2);
+
+	let stringifiedResult = newNumber.toString();
+	for (let i = stringifiedResult.length - 1; i >= 0; i--) {
+		const num = stringifiedResult[i];
+		sumList.push(Number(num));
+	}
+
+	return sumList.head;
+}
